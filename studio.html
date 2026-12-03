@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="en" data-skin="gold"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Calligraphy Paint &amp; Drip Studio</title>
+<meta name="theme-color" content="#0d0f14">
+<link rel="stylesheet" href="css/studio.css">
+<style>
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/amiri-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/amiri-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Aref Ruqaa';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/aref-ruqaa-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Aref Ruqaa';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/aref-ruqaa-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Reem Kufi';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/reem-kufi-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Reem Kufi';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/reem-kufi-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/noto-kufi-arabic-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/noto-kufi-arabic-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Lateef';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/lateef-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Lateef';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/lateef-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Scheherazade New';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/scheherazade-new-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Scheherazade New';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/scheherazade-new-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/noto-naskh-arabic-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/noto-naskh-arabic-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Noto Nastaliq Urdu';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/noto-nastaliq-urdu-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Noto Nastaliq Urdu';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/noto-nastaliq-urdu-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Mirza';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/mirza-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Mirza';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/mirza-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Katibeh';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/katibeh-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Katibeh';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/katibeh-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'El Messiri';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/el-messiri-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'El Messiri';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/el-messiri-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Lalezar';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/lalezar-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Lalezar';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/lalezar-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Rakkas';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/rakkas-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Rakkas';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/rakkas-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Markazi Text';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/markazi-text-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Markazi Text';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/markazi-text-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Jomhuria';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/jomhuria-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Jomhuria';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/jomhuria-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Vibes';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/vibes-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Vibes';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/vibes-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Amiri Quran';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/amiri-quran-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Amiri Quran';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/amiri-quran-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Gulzar';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/gulzar-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Gulzar';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/gulzar-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Kufam';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/kufam-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Kufam';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/kufam-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Lemonada';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/lemonada-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Lemonada';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/lemonada-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Reem Kufi Fun';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/reem-kufi-fun-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Reem Kufi Fun';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/reem-kufi-fun-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Harmattan';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/harmattan-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Harmattan';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/harmattan-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Blaka';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/blaka-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Blaka';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/blaka-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Blaka Hollow';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/blaka-hollow-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC}
+@font-face{font-family:'Blaka Hollow';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/blaka-hollow-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/instrument-sans-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:13.5px/1.4 'Instrument Sans',system-ui,sans-serif}
+.app{position:fixed;inset:0;display:flex;flex-direction:column;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.top{display:flex;align-items:center;gap:4px;min-height:48px;padding:calc(env(safe-area-inset-top,0px) + 4px) 8px 4px;background:var(--bar);color:var(--bar-ink);border-bottom:1px solid rgba(212,175,55,.25);overflow-x:auto;scrollbar-width:none}
+.top::-webkit-scrollbar,.selbar::-webkit-scrollbar{display:none}
+.brand{display:flex;align-items:center;gap:6px;margin-right:auto;flex:none}
+.brand .mk{font-family:'Aref Ruqaa',serif;font-size:24px;line-height:1}
+@media (max-width:560px){.brand b{display:none}}
+.btn{border:1px solid var(--line);background:var(--field);color:var(--ink);padding:7px 10px;border-radius:8px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:linear-gradient(135deg,#e8c662,#d4af37 55%,#b88f22);color:#090a0f;border:0;font-weight:600}
+.btn.sm{padding:5px 8px;font-size:11.5px;flex:none}
+.main{flex:1 1 0;min-height:0;min-width:0;display:flex;flex-direction:column}
+.left{flex:1 1 0;min-height:0;min-width:0;display:flex;flex-direction:column}
+.stagewrap{flex:1 1 0;min-height:0;min-width:0;container-type:size;display:grid;place-items:center;padding:8px;background:var(--stagebg);overflow:hidden;position:relative}
+#studio-canvas{width:min(100cqw,calc(100cqh * var(--ratio, 1.5)));height:auto;max-width:100%;max-height:100%;box-shadow:0 16px 40px rgba(0,0,0,.65);border-radius:4px;touch-action:none;cursor:crosshair}
+.selbar{flex:none;display:flex;align-items:center;gap:4px;padding:4px 6px;background:var(--panel);border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.dock{flex:0 0 clamp(200px,36dvh,320px);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);min-height:0;min-width:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 1 0;min-width:0;padding:8px 4px;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:12px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.panel{flex:1 1 0;overflow-y:auto;padding:8px 10px 14px;display:grid;gap:8px;align-content:start;-webkit-overflow-scrolling:touch}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) 42px;align-items:center;gap:6px}
+.row label{color:var(--muted);font-size:12px}
+.row output{text-align:right;color:var(--muted);font-size:12px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=color]{width:36px;height:28px;border:1px solid var(--line);border-radius:6px;background:var(--field);cursor:pointer;padding:0}
+.chk{display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer}
+.sws{display:flex;flex-wrap:wrap;gap:6px}
+.sw{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);cursor:pointer}
+@media (min-width:900px){
+  .main{flex-direction:row}
+  .dock{flex:0 0 340px;border-top:0;border-left:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <button class="btn sm" type="button" onclick="location.href='index.html?pad=1'">← Pad</button>
+    <button class="btn sm" type="button" onclick="window.HomeUI&&HomeUI.openHome()">🏠 Home</button>
+    <button class="btn sm" type="button" onclick="location.href='admin.html'" title="Manage Fonts, Shapes, Symbols">⚙ Admin</button>
+    <div class="brand"><span class="mk" lang="ar">خطّ</span><b>Calligraphy Studio</b></div>
+    <button class="btn sm" id="st-undo" type="button" title="Undo">↶</button>
+    <button class="btn sm" id="st-redo" type="button" title="Redo">↷</button>
+    <button class="btn sm" id="st-imgbtn" type="button">+ Image</button>
+    <input type="file" id="st-imgfile" accept="image/*" hidden>
+    <button class="btn sm pri" id="st-expng" type="button">Export</button>
+  </header>
+  <div id="studio-subbar" hidden style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:rgba(212,175,55,.14);border-bottom:1px solid rgba(212,175,55,.35);font-size:12px">
+    <span><b>Studio Preview Mode</b> — Subscribe to export &amp; unlock all professional tools ad-free.</span>
+    <button class="btn sm pri" id="studio-subbtn" type="button">Subscribe</button>
+  </div>
+
+  <div class="studio-body">
+    <aside class="tool-rail" id="rail">
+      <button type="button" data-t="select" title="Select &amp; Move"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-7 2-3 7z"/></svg></button>
+      <button type="button" data-t="move" title="Move Selected Anywhere"><svg viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg></button>
+      <button type="button" data-t="brush" class="on" title="Paint Brush"><svg viewBox="0 0 24 24"><path d="M18 4l2 2-9 9-2-2z"/><path d="M9 13c-3 1-4 4-4 6 2 0 5-1 6-4z"/></svg></button>
+      <button type="button" data-t="qalam" title="Qalam Calligraphy Nib"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></button>
+      <button type="button" data-t="neon" title="Neon Glow Brush"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></button>
+      <button type="button" data-t="metallic" title="Metallic Gold Brush"><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9"/></svg></button>
+      <button type="button" data-t="watercolor" title="Watercolor Brush"><svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></button>
+      <button type="button" data-t="chalk" title="Chalk / Charcoal Brush"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 16l9-9 3 3-9 9H7z"/></svg></button>
+      <button type="button" data-t="glitter" title="Glitter / Sparkle Brush"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></button>
+      <button type="button" data-t="dripbrush" title="Drip Paint Brush"><svg viewBox="0 0 24 24"><path d="M4 7h16M8 7v11a2 2 0 0 0 4 0V7M16 7v7"/></svg></button>
+      <button type="button" data-t="spray" title="Paint Spray / Splatter"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="11" cy="10" r="1.5"/><path d="M14 13l6 6M15 18l4-4"/></svg></button>
+      <button type="button" data-t="airbrush" title="Soft Airbrush"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="2"/></svg></button>
+      <button type="button" data-t="pen" title="Pen Tool (Click points, Double-click finish)"><svg viewBox="0 0 24 24"><path d="M3 17l6-10 6 8 6-9"/><circle cx="9" cy="7" r="1.5"/><circle cx="15" cy="15" r="1.5"/></svg></button>
+      <button type="button" data-t="bucket" title="Paint Bucket Fill"><svg viewBox="0 0 24 24"><path d="M19 11l-8-8-8 8 8 8z"/><path d="M20 17c0 2-1.5 3-1.5 3S17 19 17 17a1.5 1.5 0 0 1 3 0z"/></svg></button>
+      <button type="button" data-t="eyedrop" title="Eyedropper (Pick Colour from Canvas)"><svg viewBox="0 0 24 24"><path d="M19 3a2.8 2.8 0 0 1 2 4.8l-3 3-3.8-3.8 3-3A2.8 2.8 0 0 1 19 3zM13.5 7.5L4 17v3h3l9.5-9.5"/></svg></button>
+      <button type="button" data-t="eraser" title="Eraser"><svg viewBox="0 0 24 24"><path d="M20 20H7l-4-4 10-10 8 8-5 6z"/></svg></button>
+      <hr>
+      <button type="button" id="rail-drip" title="Add Word with Drip Effect"><svg viewBox="0 0 24 24"><path d="M4 7h16M12 7v10M8 17c0 2 1.5 3 1.5 3s1.5-1 1.5-3"/><path d="M16 11v5"/></svg></button>
+    </aside>
+
+    <div class="main">
+      <section class="left">
+        <div class="stagewrap" id="stagewrap">
+          <canvas id="studio-canvas"></canvas>
+        </div>
+        <div class="selbar" aria-label="Object actions">
+          <button class="btn sm" id="st-moveany" type="button" title="Drag anywhere on screen to move selected">🖐 Move</button>
+          <button class="btn sm" id="st-selall" type="button">☑ All</button>
+          <button class="btn sm" id="st-grp" type="button">🔗 Group</button>
+          <button class="btn sm" id="st-dup" type="button">⧉ Copy</button>
+          <button class="btn sm" id="st-fliph" type="button">↔ Mirror</button>
+          <button class="btn sm" id="st-flipv" type="button">↕ Flip</button>
+          <button class="btn sm" id="st-del" type="button" style="color:#ff7a8a">🗑 Del</button>
+        </div>
+      </section>
+
+      <section class="dock">
+        <nav class="tabs" id="st-tabs">
+          <button type="button" data-tab="text" class="on">Text &amp; Shapes</button>
+          <button type="button" data-tab="paint">Brush &amp; Art FX</button>
+          <button type="button" data-tab="fx">Object &amp; Filters</button>
+          <button type="button" data-tab="canvas">Canvas &amp; Export</button>
+        </nav>
+
+        <div class="panel" id="st-panel">
+          <!-- Tab 1: Unified Text, Shape Calligraphy, Colour, Inlay, Drip & Ornaments -->
+          <div class="st-sec" data-p="text">
+            <div class="st-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <b>Write / Edit Text</b>
+                <button class="btn sm pri" id="w-add" type="button">+ Add to Canvas</button>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <select class="st-inp" id="w-inmode" style="flex:1">
+                  <option value="ar">Arabic (Direct)</option>
+                  <option value="en">English → Arabic</option>
+                </select>
+                <label class="chk" id="en-hk-wrap" hidden><input type="checkbox" id="en-hk" checked> Harakat</label>
+              </div>
+              <input class="st-inp" id="w-txt" dir="auto" placeholder="Type Arabic word…" value="فإن مع العسر يسرا">
+              <div id="en-out" hidden dir="rtl" lang="ar" style="font-family:'Amiri',serif;font-size:24px;text-align:center;min-height:30px;color:var(--accent)"></div>
+
+              <div class="st-grid3" id="text-modes">
+                <button type="button" class="st-btn on" data-tmode="word">Normal Word</button>
+                <button type="button" class="st-btn" data-tmode="fill">Fill Shape</button>
+                <button type="button" class="st-btn" data-tmode="along">Along Shape</button>
+              </div>
+
+              <div id="sc-opts" hidden style="display:flex;flex-direction:column;gap:8px;padding-top:4px;border-top:1px solid var(--border)">
+                <div class="st-grid3" id="sc-shapes"></div>
+                <div class="row"><label>Repeat</label><input type="range" id="sc-rep" min="1" max="36" value="14"><output>14</output></div>
+                <div class="row"><label>Overlap</label><input type="range" id="sc-ov" min="0.4" max="2.2" step="0.05" value="1"><output>1.0x</output></div>
+                <div class="row"><label>Curve/Tilt</label><input type="range" id="sc-curv" min="-90" max="90" value="0"><output>0°</output></div>
+                <label class="chk"><input type="checkbox" id="sc-out"> Show Shape Outline</label>
+              </div>
+
+              <div class="st-cats" id="script-cats" title="Filter by Key Arabic Script">
+                <button type="button" data-sc="All" class="on">All</button>
+                <button type="button" data-sc="Kufic" title="Angular, geometric display script">Kufic</button>
+                <button type="button" data-sc="Naskh" title="Clean, rounded, legible manuscript script">Naskh</button>
+                <button type="button" data-sc="Thuluth" title="Sweeping, monumental, ornate display style">Thuluth-style</button>
+                <button type="button" data-sc="Diwani" title="Flowing, curved, intricate decorative style">Diwani-style</button>
+                <button type="button" data-sc="Nastaliq" title="Sloped, graceful Persian/Urdu script">Nastaʿlīq</button>
+                <button type="button" data-sc="Ruqah" title="Compact, straightforward handwriting script">Ruqʿah</button>
+              </div>
+              <select class="st-inp" id="w-font"></select>
+              <button class="btn sm" id="w-instfont" type="button">+ Install Custom Font (.TTF / .OTF)</button>
+              <input type="file" id="w-fontfile" accept=".ttf,.otf,.woff,.woff2" hidden>
+              <div class="row"><label>Size</label><input type="range" id="w-sz" min="40" max="420" value="200"><output>200px</output></div>
+              <div class="row"><label>Stretch W</label><input type="range" id="w-sx" min="0.4" max="3" step="0.05" value="1"><output>1.0x</output></div>
+              <div class="row"><label>Stretch H</label><input type="range" id="w-sy" min="0.4" max="3" step="0.05" value="1"><output>1.0x</output></div>
+            </div>
+
+            <div class="st-card">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <b>Colour, Inlay &amp; 3D Effects</b>
+                <input type="color" id="w-col" value="#d4af37" title="Solid Word Colour">
+              </div>
+              <div class="sws" id="w-sws"></div>
+              <label>Word Inlay Texture (inside letters)</label>
+              <select class="st-inp" id="w-fill">
+                <option value="turquoise-gold">Turquoise &amp; Gold Marble Inlay</option>
+                <option value="emerald-gold">Emerald &amp; Gold Vein</option>
+                <option value="lapis-gold">Lapis Lazuli &amp; Gold</option>
+                <option value="ruby-gold">Ruby &amp; Gold Vein</option>
+                <option value="amethyst-gold">Amethyst &amp; Gold</option>
+                <option value="obsidian-gold">Obsidian &amp; Gold Vein</option>
+                <option value="sapphire-silver">Sapphire &amp; Silver</option>
+                <option value="onyx-copper">Onyx &amp; Copper</option>
+                <option value="pearl-gold">Mother of Pearl &amp; Gold</option>
+                <option value="carrara">Carrara White Marble</option>
+                <option value="warm-stone">Warm Cream Stone</option>
+                <option value="jade-marble">Imperial Jade Marble</option>
+                <option value="sunset-agate">Sunset Agate Stone</option>
+                <option value="ocean-agate">Ocean Blue Agate</option>
+                <option value="malachite">Banded Malachite</option>
+                <option value="crimson-velvet">Crimson &amp; Gold Damask</option>
+                <option value="midnight-stars">Midnight Starry Gold</option>
+                <option value="wood-walnut">Carved Walnut Wood</option>
+                <option value="gold">Royal Brushed Gold</option>
+                <option value="rose-gold">Rose Gold Foil</option>
+                <option value="silver">Brushed Silver Foil</option>
+                <option value="bronze">Antique Bronze Foil</option>
+                <option value="copper">Hammered Copper</option>
+                <option value="platinum">Platinum Mirror</option>
+                <option value="solid">Solid Colour</option>
+              </select>
+              <button class="btn sm" id="w-fillimgbtn" type="button">Clip Custom Image Inside Word…</button>
+              <input type="file" id="w-fillimg" accept="image/*" hidden>
+              <div class="st-grid3">
+                <label class="chk"><input type="checkbox" id="w-bold"> Bold</label>
+                <label class="chk"><input type="checkbox" id="w-bev" checked> 3D Bevel</label>
+                <label class="chk" title="Paper-tooth ink edge absorption"><input type="checkbox" id="w-inkedge"> Ink Edge</label>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;padding:4px 0">
+                <label class="chk" title="Discretionary Ligatures (dlig)"><input type="checkbox" id="ot-dlig" checked> Ligatures</label>
+                <label class="chk" title="Calligraphic Swashes (swsh)"><input type="checkbox" id="ot-swsh"> Swashes</label>
+                <label class="chk" title="Stylistic Set 1 (ss01)"><input type="checkbox" id="ot-ss01"> Alt 1</label>
+                <label class="chk" title="Stylistic Set 2 (ss02)"><input type="checkbox" id="ot-ss02"> Alt 2</label>
+                <label class="chk" title="Character Variant 1 (cv01)"><input type="checkbox" id="ot-cv01"> Variant</label>
+              </div>
+              <div class="row"><label>3D Rim</label><input type="range" id="w-sw" min="0" max="12" step="0.5" value="2"><output>2px</output></div>
+              <div class="row"><label>Shadow</label><input type="range" id="w-sh" min="0" max="60" value="26"><output>26px</output></div>
+              <div class="row"><label>Shadow Op</label><input type="range" id="w-shop" min="0" max="100" value="60"><output>60%</output></div>
+            </div>
+
+            <div class="st-card">
+              <label class="chk"><input type="checkbox" id="w-drip"> <b>Word Drip Effect</b></label>
+              <div class="row"><label>Drip Len</label><input type="range" id="w-dlen" min="15" max="220" value="80"><output>80px</output></div>
+              <div class="row"><label>Drips</label><input type="range" id="w-dden" min="4" max="36" value="16"><output>16</output></div>
+              <div class="row"><label>Drip Op</label><input type="range" id="w-dop" min="10" max="100" value="100"><output>100%</output></div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <label>Drip Colour</label><input type="color" id="w-dcol" value="#d4af37">
+              </div>
+            </div>
+
+            <div class="st-card">
+              <b>Calligraphy Tools &amp; Ornaments</b>
+              <div class="st-grid2">
+                <button class="btn sm pri" id="w-split-words" type="button">✂ Split Words (Tarkib)</button>
+                <button class="btn sm pri" id="w-split-letters" type="button">✂ Split Letters</button>
+              </div>
+              <div class="st-grid2">
+                <button class="btn sm" id="w-kash-plus" type="button">+ Elongate Word (كشيدة)</button>
+                <button class="btn sm" id="w-kash-minus" type="button">− Shorten</button>
+              </div>
+              <div class="st-grid2">
+                <button class="btn sm" id="w-thuluth" type="button">✦ Jali Thuluth Style</button>
+                <button class="btn sm" id="w-striphk" type="button">Remove Harakat</button>
+              </div>
+              <b style="margin-top:4px">Tashkeel (تشكيل) Display Marks</b>
+              <div class="st-grid4" id="tash-grid" style="font-family:'Amiri',serif;font-size:20px"></div>
+              <b style="margin-top:4px">Islamic Symbols, Ornaments &amp; Digits</b>
+              <div class="st-grid4" id="sym-grid" style="font-family:'Amiri',serif;font-size:20px"></div>
+              <b style="margin-top:4px">Hashw (حشو) Filler Ornaments</b>
+              <div class="st-grid3" id="hashw-grid"></div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Brushes & Artistic Elements (Art FX) -->
+          <div class="st-sec" data-p="paint" hidden>
+            <div class="st-card">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <b>Brush Colour</b>
+                <input type="color" id="b-col" value="#d4af37">
+              </div>
+              <div class="sws" id="b-sws"></div>
+              <div class="row"><label>Size</label><input type="range" id="b-sz" min="2" max="140" value="28"><output>28px</output></div>
+              <div class="row"><label>Opacity</label><input type="range" id="b-op" min="5" max="100" value="100"><output>100%</output></div>
+              <div class="row"><label>Hardness</label><input type="range" id="b-hd" min="10" max="100" value="85"><output>85%</output></div>
+              <div class="row"><label>Nib Angle</label><input type="range" id="b-ang" min="0" max="180" value="45"><output>45°</output></div>
+              <button class="btn sm" id="b-clr" type="button">Clear Paint Layer</button>
+            </div>
+            <div class="st-card">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <b>Artistic Paint &amp; Ink Elements</b>
+                <input type="color" id="afx-col" value="#8b1e3f" title="Element colour">
+              </div>
+              <div class="sws" id="afx-sws"></div>
+              <div class="row"><label>FX Opacity</label><input type="range" id="afx-op" min="5" max="100" value="100"><output>100%</output></div>
+              <div class="st-grid3" id="afx-grid"></div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Selected Object (Transparency, Transform, Align, Symmetry, Blend) & Image Paint Filters -->
+          <div class="st-sec" data-p="fx" hidden>
+            <div class="st-card">
+              <b>Selected Object</b>
+              <div class="row"><label>Opacity</label><input type="range" id="o-op" min="5" max="100" value="100"><output>100%</output></div>
+              <div class="row"><label>Scale</label><input type="range" id="o-sc" min="150" max="2000" value="900"><output>900px</output></div>
+              <div class="row"><label>Rotate</label><input type="range" id="o-rot" min="-180" max="180" value="0"><output>0°</output></div>
+              <div class="row"><label>Blend</label>
+                <select class="st-inp" id="o-blend" style="flex:1">
+                  <option value="source-over">Normal</option>
+                  <option value="multiply">Multiply</option>
+                  <option value="screen">Screen</option>
+                  <option value="overlay">Overlay</option>
+                </select>
+              </div>
+              <div class="st-grid3">
+                <button class="btn sm" id="o-front" type="button">To Front</button>
+                <button class="btn sm" id="o-back" type="button">To Back</button>
+                <button class="btn sm" id="o-del" type="button">Delete</button>
+              </div>
+              <div class="st-grid2">
+                <button class="btn sm pri" id="o-autofit" type="button">⤢ Auto-Fit Box</button>
+                <button class="btn sm" id="o-savepre" type="button">★ Save Style</button>
+              </div>
+              <button class="btn sm" id="o-applyall" type="button">Apply Saved Style to All Layers</button>
+            </div>
+            <div class="st-card">
+              <b>Align &amp; Distribute</b>
+              <div class="st-grid3">
+                <button class="btn sm" data-aln="left" type="button">⫷ Left</button>
+                <button class="btn sm" data-aln="centerH" type="button">⫿ Center H</button>
+                <button class="btn sm" data-aln="right" type="button">⫸ Right</button>
+                <button class="btn sm" data-aln="top" type="button">⊤ Top</button>
+                <button class="btn sm" data-aln="centerV" type="button">⊟ Middle</button>
+                <button class="btn sm" data-aln="bottom" type="button">⊥ Bottom</button>
+              </div>
+              <button class="btn sm" data-aln="distH" type="button">⋯ Distribute Equally (3+ selected)</button>
+            </div>
+            <div class="st-card">
+              <b>Symmetry &amp; Repeat Builders</b>
+              <div class="st-grid3">
+                <button class="btn sm" id="sym-4" type="button">❖ Radial 4×</button>
+                <button class="btn sm" id="sym-8" type="button">✺ Radial 8×</button>
+                <button class="btn sm" id="sym-12" type="button">❂ Radial 12×</button>
+              </div>
+              <div class="st-grid2">
+                <button class="btn sm" id="sym-corners" type="button">⌜⌟ 4-Corner Mirror</button>
+                <button class="btn sm" id="sym-line" type="button">••• Repeat Line 6×</button>
+              </div>
+            </div>
+            <div class="st-card">
+              <b>Image Paint Filters</b>
+              <p style="margin:0;color:var(--muted);font-size:11.5px">Applies to selected Image or Paint layer:</p>
+              <div class="st-grid2">
+                <button class="btn sm" data-flt="oil" type="button">🎨 Oil Paint</button>
+                <button class="btn sm" data-flt="watercolor" type="button">💧 Watercolor</button>
+                <button class="btn sm" data-flt="sketch" type="button">✏ Pencil Sketch</button>
+                <button class="btn sm" data-flt="goldfoil" type="button">✦ Gold Foil</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Canvas & Export -->
+          <div class="st-sec" data-p="canvas" hidden>
+            <div class="st-card">
+              <b>Canvas Setup</b>
+              <select class="st-inp" id="c-ratio">
+                <option value="3:2">Landscape 3:2 (2400×1600)</option>
+                <option value="1:1">Square 1:1 (2000×2000)</option>
+                <option value="4:5">Portrait 4:5 (1920×2400)</option>
+                <option value="16:9">Wide 16:9 (2400×1350)</option>
+                <option value="a4">A4 Portrait (1700×2400)</option>
+              </select>
+              <label>Calligraphy Paper &amp; Surface</label>
+              <select class="st-inp" id="c-bgstyle">
+                <option value="ahar-ivory">Ahar Ivory Sized Paper</option>
+                <option value="ahar-cream">Ahar Warm Cream Paper</option>
+                <option value="parchment-aged">Aged Manuscript Parchment</option>
+                <option value="saffron-paper">Saffron-Dyed Calligraphy Paper</option>
+                <option value="tea-stained">Tea-Stained Vintage Paper</option>
+                <option value="rosewater-paper">Rosewater Blush Paper</option>
+                <option value="pistachio-paper">Pistachio Green Ahar Paper</option>
+                <option value="sky-manuscript">Sky-Blue Manuscript Paper</option>
+                <option value="zarafshan-ivory">Zar-Afshan Gold-Flecked Ivory</option>
+                <option value="zarafshan-lapis">Zar-Afshan Lapis &amp; Gold</option>
+                <option value="zarafshan-burgundy">Zar-Afshan Burgundy &amp; Gold</option>
+                <option value="zarafshan-obsidian">Zar-Afshan Obsidian &amp; Gold</option>
+                <option value="ebru-turquoise">Ebru Turquoise &amp; Gold Marbling</option>
+                <option value="ebru-crimson">Ebru Crimson &amp; Indigo Marbling</option>
+                <option value="ebru-emerald">Ebru Emerald &amp; Gold Marbling</option>
+                <option value="tezhip-gold">Tezhip Gold-Ruled Border (Jadwal)</option>
+                <option value="tezhip-lapis">Tezhip Royal Lapis Frame</option>
+                <option value="tezhip-emerald">Tezhip Mushaf Emerald Frame</option>
+                <option value="obsidian-ink">Obsidian Inkwell Velvet</option>
+                <option value="solid">Solid Custom Colour</option>
+              </select>
+              <label class="chk"><input type="checkbox" id="c-sun" checked> Diagonal Studio Sunlight</label>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <label>Solid Colour</label><input type="color" id="c-bg" value="#0d0f14">
+              </div>
+            </div>
+            <div class="st-card">
+              <b>Themes</b>
+              <div class="st-grid2" id="c-themes"></div>
+              <b style="margin-top:6px">Starter Templates</b>
+              <div class="st-grid2" id="c-templates"></div>
+              <b style="margin-top:6px">Frames &amp; Borders</b>
+              <select class="st-inp" id="c-frames"></select>
+              <button class="btn sm" id="c-addframe" type="button">Apply Frame Overlay</button>
+            </div>
+            <div class="st-card">
+              <b>Export Artwork</b>
+              <button class="btn pri" id="ex-png" type="button">Download PNG</button>
+              <button class="btn" id="ex-tr" type="button">Download Transparent PNG</button>
+              <button class="btn" id="ex-jpg" type="button">Download JPG</button>
+              <button class="btn" id="ex-svg" type="button">Download Vector SVG</button>
+            </div>
+            <div class="st-card">
+              <b>Print Export (300 DPI)</b>
+              <label class="chk"><input type="checkbox" id="pr-bleed" checked> Include Bleed &amp; Crop Marks</label>
+              <div class="st-grid3">
+                <button class="btn sm" data-pr="a4-300" type="button">A4 300 DPI</button>
+                <button class="btn sm" data-pr="a3-300" type="button">A3 300 DPI</button>
+                <button class="btn sm" data-pr="mug-300" type="button">Mug Wrap</button>
+              </div>
+            </div>
+            <div class="st-card">
+              <b>Batch Names (ZIP)</b>
+              <textarea class="st-inp" id="batch-txt" rows="3" dir="auto" placeholder="Paste names (one per line):&#10;أحمد&#10;فاطمة&#10;محمد"></textarea>
+              <button class="btn sm pri" id="batch-go" type="button">📦 Generate &amp; Download ZIP</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="js/shared/access-manager.js"></script>
+<script src="js/shared/subscription-ui.js"></script>
+<script src="js/shared/admin-store.js"></script>
+<script src="js/studio/en-to-ar.js"></script>
+<script src="js/studio/hb/woff2_decompress.js"></script>
+<script src="js/studio/hb/harfbuzz.js"></script>
+<script src="js/studio/hb/hb-api.js"></script>
+<script src="js/studio/hb-shaper.js"></script>
+<script src="js/studio/raster-engine.js"></script>
+<script src="js/studio/art-effects.js"></script>
+<script src="js/studio/shape-callig.js"></script>
+<script src="js/studio/paint-studio.js"></script>
+<script>
+(function(){
+  var PS = window.PaintStudio;
+  var adminApplied = window.AdminStore
+    ? AdminStore.applyToStudio(PS, window.StudioShapeCallig, AdminStore.DEFAULT_MARKS, AdminStore.DEFAULT_SYMS)
+    : { marks: [['Fatha','َ'],['Damma','ُ'],['Kasra','ِ'],['Sukun','ْ'],['Shadda','ّ'],['Tanwin','ً'],['Damm 2','ٌ'],['Kasr 2','ٍ'],['Alif','ٰ'],['Maddah','ٓ']], syms: [] };
+  PS.init('studio-canvas', 'stagewrap');
+
+  var COLS = ['#d4af37','#f5efe0','#ffffff','#000000','#ff4d6d','#4fd1a1','#4ea8de','#b8283f','#ff9f1c'];
+  function fillSwatches(el, onPick){
+    if(!el) return;
+    COLS.forEach(function(c){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'sw'; b.style.background = c;
+      b.addEventListener('click', function(){ onPick(c); });
+      el.appendChild(b);
+    });
+  }
+  function applyWordColor(c){
+    PS.st.color = c;
+    document.getElementById('b-col').value = c;
+    document.getElementById('w-col').value = c;
+    document.getElementById('w-fill').value = 'solid';
+    PS.applyStyleToSelected(function(o){ o.color = c; o.dripCol = c; o.fillStyle = 'solid'; });
+  }
+  fillSwatches(document.getElementById('b-sws'), applyWordColor);
+  fillSwatches(document.getElementById('w-sws'), applyWordColor);
+
+  var SCRIPT_MAP = Object.assign({
+    'Reem Kufi':'Kufic','Reem Kufi Fun':'Kufic','Noto Kufi Arabic':'Kufic','Kufam':'Kufic',
+    'Amiri':'Naskh','Amiri Quran':'Naskh','Noto Naskh Arabic':'Naskh','Scheherazade New':'Naskh','Lateef':'Naskh','Harmattan':'Naskh','Markazi Text':'Naskh',
+    'Katibeh':'Thuluth','Rakkas':'Thuluth','Jomhuria':'Thuluth','Lalezar':'Thuluth',
+    'Vibes':'Diwani','Mirza':'Diwani','El Messiri':'Diwani','Lemonada':'Diwani','Blaka':'Diwani','Blaka Hollow':'Diwani',
+    'Noto Nastaliq Urdu':'Nastaliq','Gulzar':'Nastaliq',
+    'Aref Ruqaa':'Ruqah'
+  }, {});
+  if (adminApplied && adminApplied.config && adminApplied.config.customFonts) {
+    adminApplied.config.customFonts.forEach(function(cf){ if(cf && cf.name) SCRIPT_MAP[cf.name] = cf.cat || 'Custom'; });
+  }
+  var fSel = document.getElementById('w-font');
+  function fillFontSelect(cat){
+    var curVal = fSel.value;
+    fSel.innerHTML = '';
+    PS.FONTS.forEach(function(f){
+      var sc = SCRIPT_MAP[f] || 'Custom';
+      if(cat && cat !== 'All' && sc !== cat) return;
+      var op = document.createElement('option'); op.value = f; op.textContent = f + ' (' + sc + ')';
+      fSel.appendChild(op);
+    });
+    if(curVal && Array.prototype.some.call(fSel.options, function(o){ return o.value === curVal; })) fSel.value = curVal;
+    else if(fSel.options.length) fSel.selectedIndex = 0;
+  }
+  fillFontSelect('All');
+  fSel.value = 'Aref Ruqaa';
+
+  document.getElementById('script-cats').addEventListener('click', function(e){
+    var b = e.target.closest('[data-sc]'); if(!b) return;
+    document.querySelectorAll('#script-cats button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    fillFontSelect(b.dataset.sc);
+    var o = PS.curObj();
+    if(o && o.type === 'text' && fSel.value){ o.font = fSel.value; PS.render(); PS.commit(); }
+  });
+
+  document.getElementById('w-instfont').addEventListener('click', function(){ document.getElementById('w-fontfile').click(); });
+  document.getElementById('w-fontfile').addEventListener('change', function(e){
+    var file = e.target.files[0]; e.target.value = '';
+    if(!file) return;
+    var name = file.name.replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9 _-]/g, '');
+    var fr = new FileReader();
+    fr.onload = function(){
+      if(window.StudioHB) StudioHB.registerCustomFont(name, fr.result);
+      var ff = new FontFace(name, fr.result);
+      ff.load().then(function(loaded){
+        document.fonts.add(loaded);
+        if(PS.FONTS.indexOf(name) < 0) PS.FONTS.push(name);
+        fillFontSelect('All');
+        fSel.value = name;
+        var o = PS.curObj(); if(o && o.type === 'text'){ o.font = name; o._wordKey = ''; PS.render(); PS.commit(); }
+      });
+    };
+    fr.readAsArrayBuffer(file);
+  });
+
+  /* Tabs */
+  document.getElementById('st-tabs').addEventListener('click', function(e){
+    var b = e.target.closest('[data-tab]'); if(!b) return;
+    var tb = b.dataset.tab;
+    document.querySelectorAll('#st-tabs button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    document.querySelectorAll('#st-panel [data-p]').forEach(function(p){ p.hidden = p.dataset.p !== tb; });
+  });
+
+  /* Tool Rail */
+  document.getElementById('rail').addEventListener('click', function(e){
+    var b = e.target.closest('[data-t]'); if(!b) return;
+    PS.st.tool = b.dataset.t;
+    document.querySelectorAll('#rail [data-t]').forEach(function(x){ x.classList.toggle('on', x === b); });
+    PS.render();
+  });
+  document.getElementById('rail-drip').addEventListener('click', function(){
+    document.querySelector('#st-tabs [data-tab="text"]').click();
+    PS.addText(document.getElementById('w-txt').value || 'بِسْمِ اللَّهِ');
+  });
+
+  /* Header Actions */
+  document.getElementById('st-undo').addEventListener('click', PS.undo);
+  document.getElementById('st-redo').addEventListener('click', PS.redo);
+  document.getElementById('st-moveany').addEventListener('click', function(){
+    PS.st.tool = PS.st.tool === 'move' ? 'select' : 'move';
+    PS.render();
+    if(window.StudioApp && StudioApp.refreshUI) StudioApp.refreshUI();
+  });
+  document.getElementById('st-selall').addEventListener('click', PS.selectAllObjects);
+  document.getElementById('st-grp').addEventListener('click', PS.groupSelected);
+  document.getElementById('st-dup').addEventListener('click', PS.duplicateSelected);
+  document.getElementById('st-fliph').addEventListener('click', function(){ PS.mirrorSelected('h'); });
+  document.getElementById('st-flipv').addEventListener('click', function(){ PS.mirrorSelected('v'); });
+  document.getElementById('st-del').addEventListener('click', PS.deleteSelected);
+  document.addEventListener('keydown', function(e){
+    var tag = e.target && e.target.tagName;
+    if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a'){ e.preventDefault(); PS.selectAllObjects(); }
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd'){ e.preventDefault(); PS.duplicateSelected(); }
+    if(e.key === 'Delete' || e.key === 'Backspace'){ e.preventDefault(); PS.deleteSelected(); }
+  });
+  document.getElementById('st-imgbtn').addEventListener('click', function(){ document.getElementById('st-imgfile').click(); });
+  document.getElementById('st-imgfile').addEventListener('change', function(e){ PS.importImage(e.target.files[0]); e.target.value = ''; });
+  document.getElementById('st-expng').addEventListener('click', function(){ PS.exportImage('png', false); });
+
+  /* Brush & Word Solid Colour Controls */
+  document.getElementById('b-col').addEventListener('input', function(e){ applyWordColor(e.target.value); });
+  document.getElementById('w-col').addEventListener('input', function(e){ applyWordColor(e.target.value); });
+  document.getElementById('b-sz').addEventListener('input', function(e){ PS.st.size = +e.target.value; e.target.nextElementSibling.textContent = PS.st.size+'px'; });
+  document.getElementById('b-op').addEventListener('input', function(e){ PS.st.opacity = +e.target.value; e.target.nextElementSibling.textContent = PS.st.opacity+'%'; });
+  document.getElementById('b-hd').addEventListener('input', function(e){ PS.st.hardness = +e.target.value; e.target.nextElementSibling.textContent = PS.st.hardness+'%'; });
+  document.getElementById('b-ang').addEventListener('input', function(e){ PS.st.qalamAngle = +e.target.value; e.target.nextElementSibling.textContent = PS.st.qalamAngle+'°'; });
+  document.getElementById('b-clr').addEventListener('click', PS.clearPaint);
+
+  /* Unified Input Mode (Arabic vs English -> Arabic) + Shape Mode Controls */
+  var activeTextMode = 'word'; // 'word' | 'fill' | 'along'
+  var activeScShape = 'circle';
+  var wInMode = document.getElementById('w-inmode');
+  var wTxt = document.getElementById('w-txt');
+  var enOut = document.getElementById('en-out');
+  var enHk = document.getElementById('en-hk');
+  var enHkWrap = document.getElementById('en-hk-wrap');
+
+  function getResolvedText(){
+    var raw = wTxt.value || '';
+    if(wInMode.value === 'en' && window.StudioEnToAr){
+      var ar = StudioEnToAr.phon(raw, enHk.checked).trim();
+      enOut.textContent = ar;
+      return ar || raw;
+    }
+    return raw;
+  }
+
+  function syncInputMode(){
+    var isEn = wInMode.value === 'en';
+    enOut.hidden = !isEn;
+    enHkWrap.hidden = !isEn;
+    wTxt.dir = isEn ? 'ltr' : 'auto';
+    wTxt.placeholder = isEn ? 'Type English: bismillah, aHmad, shukran…' : 'Type Arabic word…';
+    if(isEn){
+      if(/[\u0600-\u06FF]/.test(wTxt.value)) wTxt.value = '';
+      getResolvedText();
+    }else if(enOut.textContent.trim()){
+      wTxt.value = enOut.textContent.trim();
+    }
+  }
+  wInMode.addEventListener('change', syncInputMode);
+  enHk.addEventListener('change', function(){
+    var txt = getResolvedText();
+    updWord(function(o){ o.text = txt; });
+  });
+
+  function setTextMode(mode){
+    activeTextMode = mode;
+    document.querySelectorAll('#text-modes button').forEach(function(x){ x.classList.toggle('on', x.dataset.tmode === mode); });
+    document.getElementById('sc-opts').hidden = (mode === 'word');
+  }
+
+  function applyShapeModeToSelected(mode, shapeId){
+    var o = PS.curObj();
+    if(!o || (o.type !== 'text' && o.type !== 'shapecallig')){
+      if(mode !== 'word'){
+        PS.addShapeCallig({
+          text: getResolvedText() || 'بسم الله الرحمن الرحيم',
+          shapeId: shapeId || activeScShape, scMode: mode,
+          repeat: +document.getElementById('sc-rep').value,
+          overlap: +document.getElementById('sc-ov').value,
+          curvature: +document.getElementById('sc-curv').value,
+          showOutline: document.getElementById('sc-out').checked,
+          font: fSel.value,
+          bold: document.getElementById('w-bold').checked,
+          fillStyle: document.getElementById('w-fill').value,
+          color: document.getElementById('w-col').value,
+          shadow: +document.getElementById('w-sh').value,
+          shadowOpacity: +document.getElementById('w-shop').value
+        });
+      }
+      return;
+    }
+    if(mode === 'word'){
+      if(o.type === 'shapecallig'){
+        o.type = 'text';
+        o.size = Math.min(360, Math.max(80, Math.round((o.size || 520) / 2.4)));
+        o._bbKey = '';
+      }
+    }else{
+      if(o.type === 'text'){
+        o.type = 'shapecallig';
+        o.size = Math.max(460, Math.round((o.size || 220) * 2.4));
+        o.repeat = +document.getElementById('sc-rep').value;
+        o.overlap = +document.getElementById('sc-ov').value;
+        o.curvature = +document.getElementById('sc-curv').value;
+        o.showOutline = document.getElementById('sc-out').checked;
+      }
+      o.scMode = mode;
+      if(shapeId) o.shapeId = shapeId;
+    }
+    PS.render(); PS.commit();
+  }
+
+  document.getElementById('text-modes').addEventListener('click', function(e){
+    var b = e.target.closest('[data-tmode]'); if(!b) return;
+    setTextMode(b.dataset.tmode);
+    applyShapeModeToSelected(b.dataset.tmode, activeScShape);
+  });
+
+  document.getElementById('w-add').addEventListener('click', function(){
+    var txt = getResolvedText() || 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا';
+    if(activeTextMode === 'word'){
+      PS.addText(txt, {
+        font: fSel.value,
+        size: +document.getElementById('w-sz').value,
+        fillStyle: document.getElementById('w-fill').value,
+        color: document.getElementById('w-col').value,
+        bold: document.getElementById('w-bold').checked,
+        bevel: document.getElementById('w-bev').checked,
+        strokeW: +document.getElementById('w-sw').value,
+        shadow: +document.getElementById('w-sh').value,
+        shadowOpacity: +document.getElementById('w-shop').value,
+        drip: document.getElementById('w-drip').checked,
+        dripLen: +document.getElementById('w-dlen').value,
+        dripDensity: +document.getElementById('w-dden').value,
+        dripOpacity: +document.getElementById('w-dop').value,
+        dripCol: document.getElementById('w-dcol').value
+      });
+    }else{
+      PS.addShapeCallig({
+        text: txt,
+        shapeId: activeScShape, scMode: activeTextMode,
+        repeat: +document.getElementById('sc-rep').value,
+        overlap: +document.getElementById('sc-ov').value,
+        curvature: +document.getElementById('sc-curv').value,
+        showOutline: document.getElementById('sc-out').checked,
+        font: fSel.value,
+        bold: document.getElementById('w-bold').checked,
+        fillStyle: document.getElementById('w-fill').value,
+        color: document.getElementById('w-col').value,
+        shadow: +document.getElementById('w-sh').value,
+        shadowOpacity: +document.getElementById('w-shop').value
+      });
+    }
+  });
+  function updWord(fn){
+    var o = PS.curObj(); if(!o || (o.type !== 'text' && o.type !== 'shapecallig')) return;
+    fn(o); PS.render(); PS.commit();
+  }
+  wTxt.addEventListener('input', function(){
+    var txt = getResolvedText();
+    if(txt) updWord(function(o){ o.text = txt; delete o.glyphPaths; o._wordKey = ''; o._bbKey = ''; });
+  });
+  document.getElementById('w-split-words').addEventListener('click', function(){ PS.splitTextObject('words'); });
+  document.getElementById('w-split-letters').addEventListener('click', function(){ PS.splitTextObject('letters'); });
+  document.getElementById('w-kash-plus').addEventListener('click', function(){ PS.elongateWord(1); });
+  document.getElementById('w-kash-minus').addEventListener('click', function(){ PS.elongateWord(-1); });
+  document.getElementById('w-thuluth').addEventListener('click', function(){
+    PS.applyStyleToSelected(function(o){
+      if(o.type === 'text') o.font = 'Aref Ruqaa';
+      o.sy = 1.18; o.sx = 0.96; o.bevel = true; o.strokeW = 2; o.shadow = 28;
+      if(!o.fillStyle || o.fillStyle === 'solid') o.fillStyle = 'turquoise-gold';
+    });
+  });
+  document.getElementById('w-sx').addEventListener('input', function(e){
+    e.target.nextElementSibling.textContent = parseFloat(e.target.value).toFixed(2)+'x';
+    PS.applyStyleToSelected(function(o){ o.sx = parseFloat(e.target.value); });
+  });
+  document.getElementById('w-sy').addEventListener('input', function(e){
+    e.target.nextElementSibling.textContent = parseFloat(e.target.value).toFixed(2)+'x';
+    PS.applyStyleToSelected(function(o){ o.sy = parseFloat(e.target.value); });
+  });
+
+  /* Tashkeel, Pad Symbols & Hashw Palettes */
+  var TASHKEEL = adminApplied.marks || [];
+  var tGrid = document.getElementById('tash-grid');
+  TASHKEEL.forEach(function(tk){
+    var label = tk[0], glyph = tk[1];
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'st-btn'; b.title = label;
+    b.innerHTML = '<span style="font-size:24px;line-height:1">◌'+glyph+'</span><span style="font-size:10px">'+label+'</span>';
+    b.addEventListener('click', function(){ PS.addTashkeel(glyph); });
+    tGrid.appendChild(b);
+  });
+  var sGrid = document.getElementById('sym-grid');
+  if(sGrid){
+    (adminApplied.syms || []).forEach(function(sym){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'st-btn'; b.title = sym;
+      b.innerHTML = '<span style="font-size:22px;line-height:1.15">'+sym+'</span>';
+      b.addEventListener('click', function(){
+        PS.addText(sym, {
+          font: 'Amiri',
+          size: 160,
+          fillStyle: document.getElementById('w-fill').value,
+          color: document.getElementById('w-col').value,
+          bevel: document.getElementById('w-bev').checked
+        });
+      });
+      sGrid.appendChild(b);
+    });
+  }
+  var hGrid = document.getElementById('hashw-grid');
+  PS.HASHW_SHAPES.forEach(function(hs){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'st-btn'; b.title = hs.name;
+    b.innerHTML = '<svg viewBox="0 0 100 100" style="width:28px;height:28px"><path d="'+hs.d+'" fill="currentColor" fill-rule="evenodd"/></svg><span>'+hs.name+'</span>';
+    b.addEventListener('click', function(){ PS.addHashw(hs.id); });
+    hGrid.appendChild(b);
+  });
+  fSel.addEventListener('change', function(e){ PS.applyStyleToSelected(function(o){ if(o.type==='text' || o.type==='shapecallig') o.font = e.target.value; }); });
+  document.getElementById('w-sz').addEventListener('input', function(e){
+    e.target.nextElementSibling.textContent = e.target.value+'px';
+    var o = PS.curObj();
+    PS.scaleSelectedTo(o && o.type === 'shapecallig' ? Math.round(+e.target.value * 2.4) : +e.target.value);
+  });
+  document.getElementById('w-fill').addEventListener('change', function(e){ PS.applyStyleToSelected(function(o){ o.fillStyle = e.target.value; }); });
+  document.getElementById('w-fillimgbtn').addEventListener('click', function(){ document.getElementById('w-fillimg').click(); });
+  document.getElementById('w-fillimg').addEventListener('change', function(e){ PS.setWordFillImage(e.target.files[0]); e.target.value = ''; });
+  document.getElementById('w-bold').addEventListener('change', function(e){ PS.applyStyleToSelected(function(o){ o.bold = e.target.checked; }); });
+  document.getElementById('w-bev').addEventListener('change', function(e){ PS.applyStyleToSelected(function(o){ o.bevel = e.target.checked; }); });
+  document.getElementById('w-inkedge').addEventListener('change', function(e){ PS.applyStyleToSelected(function(o){ o.inkEdge = e.target.checked; }); });
+  [['#ot-dlig','dlig'],['#ot-swsh','swsh'],['#ot-ss01','ss01'],['#ot-ss02','ss02'],['#ot-cv01','cv01']].forEach(function(pr){
+    var el = document.querySelector(pr[0]); if(!el) return;
+    el.addEventListener('change', function(){
+      PS.applyStyleToSelected(function(o){
+        if(!o.otFeats) o.otFeats = { dlig:true, calt:true, rlig:true };
+        o.otFeats[pr[1]] = el.checked;
+        o._wordKey = ''; o._bbKey = '';
+      });
+    });
+  });
+  document.getElementById('w-sw').addEventListener('input', function(e){ e.target.nextElementSibling.textContent = e.target.value+'px'; PS.applyStyleToSelected(function(o){ o.strokeW = +e.target.value; }); });
+  document.getElementById('w-sh').addEventListener('input', function(e){ e.target.nextElementSibling.textContent = e.target.value+'px'; PS.applyStyleToSelected(function(o){ o.shadow = +e.target.value; }); });
+  document.getElementById('w-shop').addEventListener('input', function(e){ e.target.nextElementSibling.textContent = e.target.value+'%'; PS.applyStyleToSelected(function(o){ o.shadowOpacity = +e.target.value; }); });
+  document.getElementById('w-drip').addEventListener('change', function(e){ PS.applyStyleToSelected(function(o){ o.drip = e.target.checked; }); });
+  document.getElementById('w-dlen').addEventListener('input', function(e){ e.target.nextElementSibling.textContent = e.target.value+'px'; PS.applyStyleToSelected(function(o){ o.dripLen = +e.target.value; }); });
+  document.getElementById('w-dden').addEventListener('input', function(e){ e.target.nextElementSibling.textContent = e.target.value; PS.applyStyleToSelected(function(o){ o.dripDensity = +e.target.value; }); });
+  document.getElementById('w-dop').addEventListener('input', function(e){ e.target.nextElementSibling.textContent = e.target.value+'%'; PS.applyStyleToSelected(function(o){ o.dripOpacity = +e.target.value; }); });
+  document.getElementById('w-dcol').addEventListener('input', function(e){ PS.applyStyleToSelected(function(o){ o.dripCol = e.target.value; }); });
+
+  /* Image Paint Filters & Object Arrange + Transparency */
+  document.querySelectorAll('[data-flt]').forEach(function(b){
+    b.addEventListener('click', function(){ PS.applyImageFilter(b.dataset.flt); });
+  });
+  document.getElementById('o-op').addEventListener('input', function(e){
+    e.target.nextElementSibling.textContent = e.target.value+'%';
+    PS.applyStyleToSelected(function(o){ o.opacity = +e.target.value; });
+  });
+  document.getElementById('o-sc').addEventListener('input', function(e){
+    e.target.nextElementSibling.textContent = e.target.value+'px';
+    PS.scaleSelectedTo(Math.round(+e.target.value / 4));
+  });
+  document.getElementById('o-rot').addEventListener('input', function(e){
+    e.target.nextElementSibling.textContent = e.target.value+'°';
+    PS.applyStyleToSelected(function(o){ o.rot = +e.target.value; });
+  });
+  document.getElementById('o-front').addEventListener('click', function(){
+    var i = PS.st.objects.findIndex(function(x){ return x.id === PS.st.sel; });
+    if(i < 0) return;
+    PS.st.objects.push(PS.st.objects.splice(i, 1)[0]);
+    PS.render(); PS.commit();
+  });
+  document.getElementById('o-back').addEventListener('click', function(){
+    var i = PS.st.objects.findIndex(function(x){ return x.id === PS.st.sel; });
+    if(i < 0) return;
+    PS.st.objects.unshift(PS.st.objects.splice(i, 1)[0]);
+    PS.render(); PS.commit();
+  });
+  document.getElementById('o-del').addEventListener('click', PS.deleteSelected);
+
+  /* Shape Calligraphy Controls (Merged into Text & Shapes tab) */
+  var scShapesBox = document.getElementById('sc-shapes');
+  if(window.StudioShapeCallig){
+    StudioShapeCallig.SHAPES.forEach(function(sh){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'st-btn' + (sh.id==='circle'?' on':'');
+      b.dataset.shid = sh.id; b.textContent = sh.name;
+      b.addEventListener('click', function(){
+        activeScShape = sh.id;
+        scShapesBox.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+        if(activeTextMode === 'word') setTextMode('fill');
+        applyShapeModeToSelected(activeTextMode, sh.id);
+      });
+      scShapesBox.appendChild(b);
+    });
+  }
+  document.getElementById('sc-rep').addEventListener('input', function(e){ e.target.nextElementSibling.textContent = e.target.value; PS.applyStyleToSelected(function(o){ if(o.type==='shapecallig') o.repeat = +e.target.value; }); });
+  document.getElementById('sc-ov').addEventListener('input', function(e){ e.target.nextElementSibling.textContent = parseFloat(e.target.value).toFixed(2)+'x'; PS.applyStyleToSelected(function(o){ if(o.type==='shapecallig') o.overlap = +e.target.value; }); });
+  document.getElementById('sc-curv').addEventListener('input', function(e){ e.target.nextElementSibling.textContent = e.target.value+'°'; PS.applyStyleToSelected(function(o){ if(o.type==='shapecallig') o.curvature = +e.target.value; }); });
+  document.getElementById('sc-out').addEventListener('change', function(e){ PS.applyStyleToSelected(function(o){ if(o.type==='shapecallig') o.showOutline = e.target.checked; }); });
+
+  /* Art FX Library (18 General Realistic Paint, Ink, Foil & Botanical Elements) */
+  var afxGrid = document.getElementById('afx-grid');
+  var afxColInp = document.getElementById('afx-col');
+  var afxOpInp = document.getElementById('afx-op');
+  fillSwatches(document.getElementById('afx-sws'), function(c){
+    afxColInp.value = c;
+    drawAfxGrid();
+    PS.applyStyleToSelected(function(o){ if(o.type==='artfx') o.color = c; });
+  });
+  if(window.StudioArtFx && afxGrid){
+    function drawAfxGrid(){
+      afxGrid.innerHTML = '';
+      StudioArtFx.LIST.forEach(function(item){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'st-btn';
+        var col = afxColInp.value;
+        var pv = StudioArtFx.renderArtFxCanvas(item.id, col, 120);
+        b.innerHTML = '<img src="'+pv.toDataURL()+'" style="width:48px;height:48px;object-fit:contain"><span>'+item.name+'</span>';
+        b.addEventListener('click', function(){ PS.addArtFx(item.id, col, +afxOpInp.value); });
+        afxGrid.appendChild(b);
+      });
+    }
+    drawAfxGrid();
+    afxColInp.addEventListener('input', function(){
+      drawAfxGrid();
+      PS.applyStyleToSelected(function(o){ if(o.type==='artfx') o.color = afxColInp.value; });
+    });
+    afxOpInp.addEventListener('input', function(e){
+      e.target.nextElementSibling.textContent = e.target.value+'%';
+      PS.applyStyleToSelected(function(o){ if(o.type==='artfx') o.opacity = +e.target.value; });
+    });
+  }
+
+  /* Canvas & Export */
+  document.getElementById('c-ratio').addEventListener('change', function(e){ PS.setCanvasRatio(e.target.value); });
+  document.getElementById('c-bgstyle').addEventListener('change', function(e){ PS.st.bgStyle = e.target.value; PS.render(); PS.commit(); });
+  document.getElementById('c-sun').addEventListener('change', function(e){ PS.st.sunlight = e.target.checked; PS.render(); PS.commit(); });
+  document.getElementById('c-bg').addEventListener('input', function(e){ PS.st.bg = e.target.value; PS.st.bgStyle = 'solid'; document.getElementById('c-bgstyle').value = 'solid'; PS.render(); PS.commit(); });
+  if(window.AdminStore){
+    var admCfg = adminApplied && adminApplied.config ? adminApplied.config : AdminStore.load();
+    var cTh = document.getElementById('c-themes');
+    if(cTh){
+      var hTh = new Set(admCfg.hiddenThemes || []);
+      var allTh = (AdminStore.DEFAULT_THEMES || []).filter(function(t){ return !hTh.has(t[0]); })
+        .concat((admCfg.customThemes || []).filter(function(t){ return t && !hTh.has(t.name); }).map(function(t){ return [t.name, t.bg, t.text, t.accent]; }));
+      allTh.forEach(function(t){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm';
+        b.innerHTML = '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+t[1]+';border:1px solid '+t[3]+';margin-right:4px"></span>'+t[0];
+        b.addEventListener('click', function(){
+          PS.st.bg = t[1]; PS.st.bgStyle = 'solid';
+          document.getElementById('c-bg').value = t[1];
+          document.getElementById('c-bgstyle').value = 'solid';
+          PS.render(); PS.commit();
+        });
+        cTh.appendChild(b);
+      });
+    }
+    var cTp = document.getElementById('c-templates');
+    if(cTp){
+      var hTp = new Set(admCfg.hiddenTemplates || []);
+      var allTp = (AdminStore.DEFAULT_TEMPLATES || []).filter(function(t){ return !hTp.has(t.name); })
+        .concat((admCfg.customTemplates || []).filter(function(t){ return t && !hTp.has(t.name); }));
+      allTp.forEach(function(tp){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm';
+        b.textContent = tp.name;
+        b.addEventListener('click', function(){
+          if(tp.ratio && PS.RATIOS && PS.RATIOS[tp.ratio]) PS.setCanvasRatio(tp.ratio);
+          if(tp.bg){ PS.st.bg = tp.bg; PS.st.bgStyle = 'solid'; document.getElementById('c-bg').value = tp.bg; document.getElementById('c-bgstyle').value = 'solid'; }
+          var fullTp = (tp.layers && tp.layers.length) ? tp.layers : [{ text: tp.name, font: 'Amiri', size: 130, color: '#d4af37' }];
+          fullTp.forEach(function(ly){
+            if(ly.text){ PS.addText(ly.text, { font: ly.font || 'Amiri', size: ly.size || 130, color: ly.color || '#d4af37', fillStyle: ly.grad === 'gold' ? 'gold' : 'solid' }); }
+          });
+          PS.render(); PS.commit();
+        });
+        cTp.appendChild(b);
+      });
+    }
+    var cFr = document.getElementById('c-frames');
+    var cFrBtn = document.getElementById('c-addframe');
+    if(cFr && cFrBtn){
+      var hFr = new Set(admCfg.hiddenFrames || []);
+      var allFr = (AdminStore.getDefaultFrames ? AdminStore.getDefaultFrames() : []).filter(function(f){ return f.src && !hFr.has(f.id); })
+        .concat((admCfg.customFrames || []).filter(function(f){ return f && f.src && !hFr.has(f.id); }));
+      allFr.forEach(function(f){
+        var op = document.createElement('option'); op.value = f.src; op.textContent = f.name + ' (' + f.cat + ')';
+        cFr.appendChild(op);
+      });
+      cFrBtn.addEventListener('click', function(){
+        if(cFr.value && PS.importImage) PS.importImage(cFr.value);
+      });
+    }
+  }
+  function requireStudio(fn){
+    if(!window.AccessManager || AccessManager.hasStudioAccess()){ fn(); return; }
+    if(window.HomeUI) HomeUI.openSubscribe();
+  }
+  function updStudioBar(){
+    var bar = document.getElementById('studio-subbar');
+    if(bar && window.AccessManager) bar.hidden = AccessManager.hasStudioAccess();
+  }
+  if(window.AccessManager){
+    AccessManager.onChange(updStudioBar);
+    AccessManager.refreshEntitlements().then(updStudioBar);
+  }
+  var subBtn = document.getElementById('studio-subbtn');
+  if(subBtn) subBtn.addEventListener('click', function(){ if(window.HomeUI) HomeUI.openSubscribe(); });
+
+  document.getElementById('ex-png').addEventListener('click', function(){ requireStudio(function(){ PS.exportImage('png', false); }); });
+  document.getElementById('ex-tr').addEventListener('click', function(){ requireStudio(function(){ PS.exportImage('png', true); }); });
+  document.getElementById('ex-jpg').addEventListener('click', function(){ requireStudio(function(){ PS.exportImage('jpg', false); }); });
+  document.getElementById('ex-svg').addEventListener('click', function(){ requireStudio(PS.exportSVG); });
+  document.querySelectorAll('[data-pr]').forEach(function(b){
+    b.addEventListener('click', function(){ requireStudio(function(){ PS.exportPrint(b.dataset.pr, document.getElementById('pr-bleed').checked); }); });
+  });
+  document.getElementById('batch-go').addEventListener('click', function(){
+    requireStudio(function(){
+      var lines = (document.getElementById('batch-txt').value || '').split(/\r?\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+      if(lines.length) PS.exportBatchZip(lines);
+    });
+  });
+  document.getElementById('o-blend').addEventListener('change', function(e){ PS.applyStyleToSelected(function(o){ o.blendMode = e.target.value; }); });
+  document.getElementById('o-autofit').addEventListener('click', PS.autoFitSelected);
+  document.getElementById('o-savepre').addEventListener('click', PS.saveStylePreset);
+  document.getElementById('o-applyall').addEventListener('click', PS.applyPresetToAll);
+  document.querySelectorAll('[data-aln]').forEach(function(b){ b.addEventListener('click', function(){ PS.alignSelected(b.dataset.aln); }); });
+  document.getElementById('sym-4').addEventListener('click', function(){ PS.makeRadialSymmetry(4); });
+  document.getElementById('sym-8').addEventListener('click', function(){ PS.makeRadialSymmetry(8); });
+  document.getElementById('sym-12').addEventListener('click', function(){ PS.makeRadialSymmetry(12); });
+  document.getElementById('sym-corners').addEventListener('click', PS.mirrorCornerOrnaments);
+  document.getElementById('sym-line').addEventListener('click', function(){ PS.repeatAlongLine(6); });
+
+  function setRange(id, val, suffix){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.value = val;
+    if(el.nextElementSibling) el.nextElementSibling.textContent = val + (suffix || '');
+  }
+
+  window.StudioApp = {
+    onEyedrop: function(hex){
+      document.getElementById('b-col').value = hex;
+      document.getElementById('w-col').value = hex;
+      document.getElementById('afx-col').value = hex;
+      window.StudioApp.refreshUI();
+    },
+    refreshUI: function(){
+      document.querySelectorAll('#rail [data-t]').forEach(function(x){ x.classList.toggle('on', x.dataset.t === PS.st.tool); });
+      var mvBtn = document.getElementById('st-moveany');
+      if(mvBtn) mvBtn.classList.toggle('pri', PS.st.tool === 'move');
+      var o = PS.curObj();
+      var gBtn = document.getElementById('st-grp');
+      if(gBtn) gBtn.textContent = (o && o.groupId && (!PS.st.multiSel || PS.st.multiSel.length <= 1 || PS.st.multiSel.every(function(id){ var m=PS.st.objects.find(function(z){return z.id===id}); return m && m.groupId===o.groupId; }))) ? '🔓 Ungroup' : '🔗 Group';
+      if(!o) return;
+      var blEl = document.getElementById('o-blend'); if(blEl) blEl.value = o.blendMode || 'source-over';
+      setRange('o-op', o.opacity != null ? o.opacity : 100, '%');
+      setRange('o-rot', Math.round(o.rot || 0), '°');
+      setRange('o-sc', Math.min(2000, Math.max(150, Math.round((o.type === 'image' ? (o.w || 600) / 4 : (o.size || 200)) * 4))), 'px');
+      if(o.type === 'text' || o.type === 'hashw' || o.type === 'shapecallig'){
+        if(o.type === 'text' || o.type === 'shapecallig'){
+          if(wInMode.value !== 'en') wTxt.value = o.text || '';
+          fSel.value = o.font || 'Aref Ruqaa';
+          setTextMode(o.type === 'shapecallig' ? (o.scMode || 'fill') : 'word');
+          document.getElementById('w-bold').checked = !!o.bold;
+          setRange('w-sx', parseFloat(o.sx || 1).toFixed(2), 'x');
+          setRange('w-sy', parseFloat(o.sy || 1).toFixed(2), 'x');
+          setRange('w-sh', o.shadow != null ? o.shadow : 26, 'px');
+          if(o.type === 'shapecallig'){
+            activeScShape = o.shapeId || 'circle';
+            document.querySelectorAll('#sc-shapes button').forEach(function(x){ x.classList.toggle('on', x.dataset.shid === activeScShape); });
+            setRange('sc-rep', o.repeat != null ? o.repeat : 14, '');
+            setRange('sc-ov', parseFloat(o.overlap != null ? o.overlap : 1).toFixed(2), 'x');
+            setRange('sc-curv', o.curvature != null ? o.curvature : 0, '°');
+            document.getElementById('sc-out').checked = !!o.showOutline;
+            setRange('w-sz', Math.min(420, Math.max(40, Math.round((o.size || 520) / 2.4))), 'px');
+          }else{
+            setRange('w-sz', Math.min(420, Math.max(40, o.size || 200)), 'px');
+            setRange('w-sw', o.strokeW != null ? o.strokeW : 2, 'px');
+            document.getElementById('w-drip').checked = !!o.drip;
+            setRange('w-dlen', o.dripLen != null ? o.dripLen : 80, 'px');
+            setRange('w-dden', o.dripDensity != null ? o.dripDensity : 16, '');
+            setRange('w-dop', o.dripOpacity != null ? o.dripOpacity : 100, '%');
+            if(o.dripCol) document.getElementById('w-dcol').value = o.dripCol;
+          }
+        }
+        document.getElementById('w-fill').value = o.fillStyle || 'turquoise-gold';
+        if(o.color) document.getElementById('w-col').value = o.color;
+        document.getElementById('w-bev').checked = !!o.bevel;
+        setRange('w-shop', o.shadowOpacity != null ? o.shadowOpacity : 60, '%');
+        document.querySelector('#st-tabs [data-tab="text"]').click();
+      }else if(o.type === 'artfx'){
+        setRange('afx-op', o.opacity != null ? o.opacity : 100, '%');
+      }
+    }
+  };
+
+  document.getElementById('w-striphk').addEventListener('click', function(){
+    var o = PS.curObj(); if(!o || (o.type !== 'text' && o.type !== 'shapecallig')) return;
+    o.text = o.text.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+    o._bbKey = '';
+    if(wInMode.value !== 'en') wTxt.value = o.text;
+    PS.render(); PS.commit();
+  });
+
+  /* Start with an editable 3D Turquoise & Gold Inlay Arabic word on Carrara Marble */
+  PS.addText('فإن مع العسر يسرا', { font:'Aref Ruqaa', size:220, fillStyle:'turquoise-gold', bevel:true, strokeW:2, shadow:28, x:50, y:50 });
+  document.querySelector('#st-tabs [data-tab="text"]').click();
+})();
+</script>
+</body></html>
